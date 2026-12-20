@@ -131,7 +131,11 @@ fun PartyRentApp(
             }
 
             composable(route = PartyRentScreen.Catalogue.name) {
-                Catalogue()
+                Catalogue(
+                    onNewBookingClick = {
+                        navController.navigate(PartyRentScreen.NewBooking.name)
+                    }
+                )
             }
 
             composable(route = PartyRentScreen.NewBooking.name) {

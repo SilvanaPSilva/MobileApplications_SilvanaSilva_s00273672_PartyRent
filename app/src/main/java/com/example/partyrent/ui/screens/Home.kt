@@ -16,6 +16,7 @@ import androidx.compose.ui.draw.shadow
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
@@ -36,6 +37,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 
 
 @Composable
@@ -63,12 +65,12 @@ fun Home(
         ) {
             Box {
                 Image(
-                    painter = painterResource(R.drawable.makeparty),
+                    painter = painterResource(R.drawable.makeparty_banner),
                     contentDescription = "logo",
                     modifier = Modifier
-                        .fillMaxWidth(0.85f)
+                        .fillMaxWidth()
                         .height(65.dp),
-                    contentScale = ContentScale.Fit
+                    contentScale = ContentScale.Crop
                 )
             }
             //Catalogue
