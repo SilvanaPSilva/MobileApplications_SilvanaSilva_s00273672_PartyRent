@@ -25,10 +25,12 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.partyrent.ui.screens.Catalogue
 import com.example.partyrent.ui.screens.CustomerFeedback
 import com.example.partyrent.ui.screens.Home
@@ -56,7 +58,7 @@ fun PartyRentApp(
     navController: NavHostController = rememberNavController()
 ) {
     val backRoute = navController.currentBackStackEntryAsState()
-    val currentRoute = backRoute.value?.destination?.route
+    val currentRoute = backRoute.value?.destination?.route?.substringBefore("?")
     Scaffold(
         modifier = modifier,
         topBar = {
@@ -132,14 +134,25 @@ fun PartyRentApp(
 
             composable(route = PartyRentScreen.Catalogue.name) {
                 Catalogue(
-                    onNewBookingClick = {
-                        navController.navigate(PartyRentScreen.NewBooking.name)
+                    onNewBookingClick = { placeId ->
+                        navController.navigate(
+                            "${
+                                PartyRentScreen.NewBooking.name
+                            }?placeId=$placeId"
+                        )
                     }
                 )
             }
 
-            composable(route = PartyRentScreen.NewBooking.name) {
-                NewBooking()
+            composable(
+                route = "${PartyRentScreen.NewBooking.name}?placeId={placeId}",
+                arguments = listOf(navArgument("placeId") {
+                    type = NavType.IntType
+                    defaultValue = 0
+                })
+            ) { backStackEntry ->
+                val placeId = backStackEntry.arguments?.getInt("placeId") ?: 0
+                NewBooking(placeId = placeId)
             }
 
             composable(route = PartyRentScreen.RentalManagement.name) {
