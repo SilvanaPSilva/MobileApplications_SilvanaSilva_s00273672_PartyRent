@@ -41,6 +41,7 @@ android {
 }
 
 dependencies {
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1")
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
@@ -62,3 +63,4 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     ksp(libs.room.compiler)
 }
+//https://developer.android.com/codelabs/basic-android-kotlin-compose-viewmodel-and-state
