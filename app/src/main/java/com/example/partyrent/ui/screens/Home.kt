@@ -39,7 +39,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-
+//https://developer.android.com/reference/kotlin/androidx/compose/material3/Card.composable
+//https://developer.android.com/reference/kotlin/androidx/compose/material3/Button.composable
 @Composable
 fun Home(
     name: String,

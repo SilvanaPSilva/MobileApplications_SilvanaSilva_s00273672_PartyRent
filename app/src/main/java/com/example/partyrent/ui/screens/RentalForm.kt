@@ -34,6 +34,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalUriHandler
 
 //week5
+//https://m3.material.io/components/text-fields
+//https://developer.android.com/reference/kotlin/androidx/compose/material3/TextField.composable
+
 @Composable
 fun NewBooking(
     modifier: Modifier = Modifier,
@@ -47,14 +50,11 @@ fun NewBooking(
     }
     val catalogueList =
         CatalogueDataSource().loadCataloguePlaces().sortedByDescending { it.id == placeId }
-
     val whatsApp = LocalUriHandler.current
     val total = catalogueList.filter { it.id in placesSelectedIds }.sumOf { it.price }
-
     var customerName by remember { mutableStateOf("") }
     var contactNumber by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
-
 
     LazyColumn(modifier = modifier) {
         //Form Header
