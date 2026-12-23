@@ -8,12 +8,17 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory
+import androidx.lifecycle.viewModelScope
+
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.collections.emptyList
+import kotlinx.coroutines.flow.stateIn
 
 
 //Week6, pag 24, 25
@@ -29,9 +34,9 @@ data class RentalUiState(
     val placesSelectedIds: List<Int> = emptyList()
 )
 
-class RentalViewModel (
+class RentalViewModel(
     private val bookingRepository: RepositoryBookingCustomer
-) : ViewModel () {
+) : ViewModel() {
     private val _uiState = MutableStateFlow(RentalUiState())
     val uiState: StateFlow<RentalUiState> = _uiState.asStateFlow()
 
@@ -64,7 +69,8 @@ class RentalViewModel (
     companion object {
         val Factory = viewModelFactory {
             initializer {
-                val application = this[AndroidViewModelFactory.APPLICATION_KEY] as PartyRentApplication
+                val application =
+                    this[AndroidViewModelFactory.APPLICATION_KEY] as PartyRentApplication
                 RentalViewModel(application.container.bookingRepository)
             }
         }
@@ -73,7 +79,7 @@ class RentalViewModel (
     suspend fun saveBooking() {
         val booking = _uiState.value
         val currentDate = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(Date())
-        for(placeId in booking.placesSelectedIds){
+        for (placeId in booking.placesSelectedIds) {
             val entity = EntityBooking(
                 customerName = booking.customerName,
                 contactNumber = booking.contactNumber,
@@ -84,5 +90,25 @@ class RentalViewModel (
             bookingRepository.insertItem(entity)
         }
     }
+
+    /** * Reduces the item quantity by one and update the [ItemsRepository]'s data source. */
+    suspend fun updateInventoryBooking(booking: EntityBooking) {
+            bookingRepository.updateItem(booking)
+    }
+
+    suspend fun deleteBooking(booking: EntityBooking) {
+        bookingRepository.deleteItem(booking)
+    }
+
+    //ChatGPT
+    // Read Bookings
+    val bookingList: StateFlow<List<EntityBooking>> =
+        bookingRepository.getAllItemsStream().stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000L),
+            initialValue = emptyList()
+        )
 }
+
+
 
