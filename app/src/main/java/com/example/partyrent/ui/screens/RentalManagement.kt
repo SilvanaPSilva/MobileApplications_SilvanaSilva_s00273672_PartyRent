@@ -1,38 +1,37 @@
 package com.example.partyrent.ui.screens
 
-import com.example.partyrent.data.CatalogueDataSource
-import com.example.partyrent.data.EntityBooking
-import com.example.partyrent.ui.RentalViewModel
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextField
-
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
-
-import kotlinx.coroutines.launch
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.partyrent.data.CatalogueDataSource
+import com.example.partyrent.data.EntityBooking
+import com.example.partyrent.ui.RentalViewModel
+import kotlinx.coroutines.launch
 
 // https://github.com/google-developer-training/basic-android-kotlin-compose-training-inventory-app/blob/main/app/src/main/java/com/example/inventory/ui/home/HomeScreen.kt
 //https://kotlinlang.org/docs/collection-elements.html
@@ -45,13 +44,18 @@ fun RentalManagement(
     modifier: Modifier = Modifier,
     rentalViewModel: RentalViewModel = viewModel(factory = RentalViewModel.Factory)
 ) {
+    //WorkerManagement
     val bookingList by rentalViewModel.bookingList.collectAsState()
+    val context = LocalContext.current
+    Column {
+        Text("Total Bookings: ${bookingList.size}")
 
     InventoryBookingList(
         rentalViewModel = rentalViewModel,
         bookingList = bookingList,
         modifier = modifier
     )
+    }
 }
 
 
@@ -92,7 +96,6 @@ private fun InventoryBookingCard(
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth()
-
             ) {
                 if (isEditing) {
                     TextField(
@@ -113,7 +116,7 @@ private fun InventoryBookingCard(
 
                 } else {
                     Text(
-                        text = "${booking.customerName}",
+                        text = booking.customerName,
                         style = MaterialTheme.typography.titleLarge,
                     )
                     Text(
@@ -159,7 +162,8 @@ private fun InventoryBookingCard(
                         showEditCustomerName = booking.customerName
                         showEditContactNumber = booking.contactNumber
                         showEditEmail = booking.email
-                        isEditing = true }
+                        isEditing = true
+                    }
                     ) { Text("Edit") }
                     TextButton(onClick = {
                         coroutineScope.launch {
