@@ -44,6 +44,10 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1")
     implementation("androidx.compose.material:material-icons-core")
     implementation("androidx.work:work-runtime-ktx:2.8.1")
+    val camerax_version = "1.5.0"
+    implementation("androidx.camera:camera-camera2:${camerax_version}")
+    implementation("androidx.camera:camera-lifecycle:${camerax_version}")
+    implementation("androidx.camera:camera-view:${camerax_version}")
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
@@ -65,3 +69,4 @@ dependencies {
     ksp(libs.room.compiler)
 }
 //https://developer.android.com/codelabs/basic-android-kotlin-compose-viewmodel-and-state
+//https://developer.android.com/media/camera/camerax/architecture#kts

@@ -216,7 +216,7 @@ fun Home(
                     )
                 ) {
                     Text(
-                        text = "Customer Feedback",
+                        text = "Can't find your perfect venue?\n Suggest one!",
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold
                     )

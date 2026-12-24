@@ -47,7 +47,7 @@ enum class PartyRentScreen(
     Catalogue(Icons.Default.Menu, "Catalogue"),
     NewBooking(Icons.Default.DateRange, "Booking"),
     RentalManagement(Icons.Default.Edit, "Manage"),
-    CustomerFeedback(Icons.Default.Star, "Feedback"),
+    CustomerFeedback(Icons.Default.Star, "Suggest"),// Changed the purpose of this screen from customer feedback to venue suggestions.
 }
 
 //Week 7 Navigator+BackStack
