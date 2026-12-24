@@ -1,5 +1,8 @@
 package com.example.partyrent
 
+import com.example.partyrent.data.CatalogueDataSource
+import com.example.partyrent.ui.screens.Catalogue
+import com.example.partyrent.ui.screens.calculateTotal
 import org.junit.Test
 
 import org.junit.Assert.*
@@ -10,8 +13,11 @@ import org.junit.Assert.*
  * See [testing documentation](http://d.android.com/tools/testing).
  */
 class ExampleUnitTest {
+    val catalogueList = CatalogueDataSource().loadCataloguePlaces()
+    val total = calculateTotal(catalogueList, listOf(1,2))
+
     @Test
-    fun addition_isCorrect() {
-        assertEquals(4, 2 + 2)
+    fun calculateTotalSelected_isCorrect() {
+        assertEquals(33000.0, total, 0.01)
     }
 }

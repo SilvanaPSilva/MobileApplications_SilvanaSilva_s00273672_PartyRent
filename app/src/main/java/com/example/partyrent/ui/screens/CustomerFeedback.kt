@@ -55,9 +55,7 @@ fun CustomerFeedback(modifier: Modifier = Modifier) {
     val baseContext = LocalContext.current
     // STEP 1: Get Android's SensorManager.
     val manager = baseContext.getSystemService(SENSOR_SERVICE) as SensorManager
-
     val lifecycleOwner = LocalLifecycleOwner.current
-
     //FIX SIZE PICTURE
     val previewView = remember {
         PreviewView(baseContext).apply {
@@ -109,7 +107,6 @@ fun CustomerFeedback(modifier: Modifier = Modifier) {
     }
 
     DisposableEffect(Unit) {
-
         onDispose {
             ProcessCameraProvider.getInstance(baseContext).get().unbind(preview, imageCapture)
         }

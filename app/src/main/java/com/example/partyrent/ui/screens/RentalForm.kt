@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.partyrent.data.CatalogueDataSource
+import com.example.partyrent.data.Place
 import com.example.partyrent.ui.RentalViewModel
 import kotlinx.coroutines.launch
 
@@ -88,14 +89,14 @@ fun NewBooking(
     placeId: Int = 0,
     rentalViewModel: RentalViewModel = viewModel(factory = RentalViewModel.Factory)
 ) {
-    var showDialog by remember { mutableStateOf(false)}
+    var showDialog by remember { mutableStateOf(false) }
     val rentalUiState by rentalViewModel.uiState.collectAsState()
     val coroutineScope = rememberCoroutineScope()
     val placesSelectedIds = rentalUiState.placesSelectedIds
     val catalogueList = CatalogueDataSource().loadCataloguePlaces()
         .sortedByDescending { it.id == placeId }
     val whatsApp = LocalUriHandler.current
-    val total = catalogueList.filter { it.id in placesSelectedIds }.sumOf { it.price }
+    val total = calculateTotal(catalogueList,placesSelectedIds)
 
     LaunchedEffect(placeId) {
         if (placeId != 0 && placeId !in rentalUiState.placesSelectedIds) {
@@ -106,7 +107,7 @@ fun NewBooking(
     }
 
     //Card Confirmation booking
-    if(showDialog){
+    if (showDialog) {
         AlertDialog(
             onConfirmation = { showDialog = false },
             onDismissRequest = { showDialog = false },
@@ -182,7 +183,7 @@ fun NewBooking(
                             coroutineScope.launch {
                                 rentalViewModel.saveBooking()
                                 rentalViewModel.resetRental()
-                               showDialog = true
+                                showDialog = true
                             }
                         },
                         enabled = rentalUiState.customerName.isNotBlank() &&
@@ -247,4 +248,9 @@ fun NewBooking(
         }
     }
 
+}
+
+//Test
+fun calculateTotal(catalogueList: List<Place>, placesSelectedIds: List<Int>): Double {
+    return catalogueList.filter { it.id in placesSelectedIds }.sumOf { it.price }
 }
